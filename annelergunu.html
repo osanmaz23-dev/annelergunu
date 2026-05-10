@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canım Annem 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(180deg,#060010,#120021,#220038,#32004d);
+    overflow-x:hidden;
+    color:white;
+}
+
+/* YILDIZLAR */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{
+        opacity:0.2;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* KAR */
+
+.snow{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+}
+
+.snowflake{
+    position:absolute;
+    top:-10px;
+    color:white;
+    opacity:0.8;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* YAĞMUR */
+
+.rain{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+.drop{
+    position:absolute;
+    width:2px;
+    height:20px;
+    background:rgba(255,255,255,0.3);
+    animation:rainFall linear infinite;
+}
+
+@keyframes rainFall{
+    to{
+        transform:translateY(120vh);
+    }
+}
+
+/* AÇILIŞ */
+
+.intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    animation:introFade 5s forwards;
+}
+
+.intro h1{
+    font-size:70px;
+    animation:zoom 2s infinite alternate;
+}
+
+.intro p{
+    margin-top:20px;
+    font-size:24px;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.1);
+    }
+}
+
+@keyframes introFade{
+    0%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* BÖLÜMLER */
+
+section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-radius:35px;
+    padding:50px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 40px rgba(255,255,255,0.05);
+    animation:cardShow 1.5s ease;
+}
+
+@keyframes cardShow{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.title{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.text{
+    font-size:22px;
+    line-height:2;
+}
+
+/* MUM */
+
+.candle-box{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+}
+
+.candle{
+    position:relative;
+    width:60px;
+    height:180px;
+    background:linear-gradient(180deg,#fff,#e2d6c7);
+    border-radius:15px;
+}
+
+.flame{
+    position:absolute;
+    width:35px;
+    height:60px;
+    background:radial-gradient(circle,#ffd000,#ff7700,#ff2200);
+    border-radius:50%;
+    top:-45px;
+    left:12px;
+    animation:flicker 0.15s infinite alternate;
+    box-shadow:0 0 40px orange;
+}
+
+@keyframes flicker{
+    from{
+        transform:translateX(-2px) scale(1);
+    }
+    to{
+        transform:translateX(2px) scale(1.05);
+    }
+}
+
+/* SCROLL İPUCU */
+
+.scroll{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:upDown 1.5s infinite;
+    font-size:20px;
+}
+
+@keyframes upDown{
+    0%{
+        transform:translateX(-50%) translateY(0);
+    }
+    50%{
+        transform:translateX(-50%) translateY(10px);
+    }
+    100%{
+        transform:translateX(-50%) translateY(0);
+    }
+}
+
+/* HAVAİ FİŞEK */
+
+.firework{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:999;
+    animation:explode 1.5s forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:scale(0);
+        opacity:1;
+    }
+    to{
+        transform:scale(8);
+        opacity:0;
+    }
+}
+
+/* MOBİL */
+
+@media(max-width:700px){
+
+    .title{
+        font-size:38px;
+    }
+
+    .text{
+        font-size:18px;
+    }
+
+    .card{
+        padding:30px 20px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- MÜZİK -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8e4f6d1.mp3?filename=relaxing-piano-11750.mp3">
+</audio>
+
+<!-- AÇILIŞ -->
+<div class="intro">
+    <h1>💖 Anneciğim 💖</h1>
+    <p>Bu gece gökyüzü senin için parlıyor ✨</p>
+</div>
+
+<!-- EFEKTLER -->
+<div class="stars"></div>
+<div class="snow"></div>
+<div class="rain"></div>
+
+<!-- SAYFA -->
+
+<section>
+
+<div class="card">
+
+    <div class="title">
+        🌹 İyi ki Varsın Anne 🌹
+    </div>
+
+    <div class="text">
+        Bazen bir insanın sesi bile huzur olur...<br><br>
+
+        Sen benim en güvenli yerimsin 💖<br><br>
+
+        Yorulduğumda güç,
+        üzüldüğümde umut,
+        karanlıkta ışık oldun ✨
+    </div>
+
+    <div class="candle-box">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="scroll">
+⬇ Kaydır ⬇
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+    <div class="title">
+        💌 Sana Küçük Bir Not
+    </div>
+
+    <div class="text">
+        Dünyada herkes değişebilir...<br><br>
+
+        Ama bir annenin sevgisi değişmez 🌸<br><br>
+
+        İyi ki benim annemsin ❤️
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+/* YILDIZ */
+
+const stars = document.querySelector(".stars");
+
+for(let i=0;i<180;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100+"vw";
+    star.style.top = Math.random()*100+"vh";
+
+    star.style.animationDuration = (Math.random()*3+1)+"s";
+
+    stars.appendChild(star);
+}
+
+/* KAR */
+
+const snow = document.querySelector(".snow");
+
+function createSnow(){
+
+    const flake = document.createElement("div");
+
+    flake.classList.add("snowflake");
+
+    flake.innerHTML = "❄";
+
+    flake.style.left = Math.random()*100+"vw";
+
+    flake.style.fontSize = (Math.random()*15+10)+"px";
+
+    flake.style.animationDuration = (Math.random()*5+5)+"s";
+
+    snow.appendChild(flake);
+
+    setTimeout(()=>{
+        flake.remove();
+    },10000);
+}
+
+setInterval(createSnow,200);
+
+/* YAĞMUR */
+
+const rain = document.querySelector(".rain");
+
+for(let i=0;i<120;i++){
+
+    const drop = document.createElement("div");
+
+    drop.classList.add("drop");
+
+    drop.style.left = Math.random()*100+"vw";
+
+    drop.style.top = Math.random()*100+"vh";
+
+    drop.style.animationDuration = (Math.random()*0.5+0.5)+"s";
+
+    rain.appendChild(drop);
+}
+
+/* HAVAİ FİŞEK */
+
+function firework(){
+
+    for(let i=0;i<25;i++){
+
+        const fw = document.createElement("div");
+
+        fw.classList.add("firework");
+
+        fw.style.left = Math.random()*100+"vw";
+        fw.style.top = Math.random()*100+"vh";
+
+        fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+
+        document.body.appendChild(fw);
+
+        setTimeout(()=>{
+            fw.remove();
+        },1500);
+    }
+}
+
+setInterval(firework,2500);
+
+</script>
+
+</body>
+</html>
